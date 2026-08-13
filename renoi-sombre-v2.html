@@ -1,0 +1,1259 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RENOI SOMBRE</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #020207;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* ================= INTRO ================= */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle at center,
+        #35105f 0%,
+        #10051d 40%,
+        #000 80%);
+
+    animation: introDisappear 1s 4.5s forwards;
+}
+
+.present {
+    font-size: 22px;
+    letter-spacing: 9px;
+    color: #aaa;
+    opacity: 0;
+    animation: appear 1.2s forwards;
+}
+
+.logo {
+    margin-top: 18px;
+    font-size: 62px;
+    font-weight: bold;
+    letter-spacing: 5px;
+
+    color: white;
+
+    text-shadow:
+        0 0 10px #8a2be2,
+        0 0 30px #8a2be2,
+        0 0 70px #4b0082;
+
+    opacity: 0;
+
+    animation:
+        appear 1.5s 0.8s forwards,
+        logoGlow 2s 2s infinite alternate;
+}
+
+.introLine {
+    width: 0;
+    height: 3px;
+    margin-top: 25px;
+
+    background: #b45cff;
+    box-shadow: 0 0 25px #a855f7;
+
+    animation: lineAppear 1.5s 1.8s forwards;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lineAppear {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 360px;
+    }
+}
+
+@keyframes logoGlow {
+    from {
+        text-shadow:
+            0 0 10px #8a2be2,
+            0 0 25px #8a2be2;
+    }
+
+    to {
+        text-shadow:
+            0 0 20px #d8a4ff,
+            0 0 50px #9333ea,
+            0 0 90px #4c1d95;
+    }
+}
+
+@keyframes introDisappear {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* ================= JEU ================= */
+
+#game {
+    height: 100vh;
+    width: 100vw;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+
+    position: relative;
+
+    background:
+        radial-gradient(circle at 50% 30%,
+        #21083d,
+        #05020a 55%,
+        #000 100%);
+}
+
+/* ================= LOGO ARRIÈRE-PLAN ================= */
+
+.watermark {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 95px;
+    font-weight: bold;
+
+    color: #a855f7;
+    opacity: 0.035;
+
+    transform: rotate(-18deg);
+
+    pointer-events: none;
+    user-select: none;
+}
+
+/* ================= PLATEAU ================= */
+
+.boardFrame {
+    position: relative;
+    z-index: 3;
+
+    padding: 7px;
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5cf6,
+            #06b6d4,
+            #8b5cf6
+        );
+
+    box-shadow:
+        0 0 20px #7c3aed,
+        0 0 60px rgba(124,58,237,.35);
+}
+
+canvas {
+    display: block;
+
+    width: 300px;
+    height: 600px;
+
+    background: #020205;
+
+    border-radius: 7px;
+}
+
+/* ================= PANNEAU ================= */
+
+.panel {
+    position: relative;
+    z-index: 4;
+
+    width: 210px;
+}
+
+.title {
+    font-size: 27px;
+    font-weight: bold;
+
+    color: #d8b4fe;
+
+    text-shadow:
+        0 0 15px #9333ea;
+}
+
+.creator {
+    margin-top: 5px;
+    margin-bottom: 25px;
+
+    color: #777;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.box {
+    margin-bottom: 14px;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,.04);
+
+    border:
+        1px solid
+        rgba(168,85,247,.35);
+
+    box-shadow:
+        inset 0 0 20px
+        rgba(168,85,247,.03);
+}
+
+.label {
+    color: #777;
+    font-size: 12px;
+}
+
+.value {
+    margin-top: 5px;
+
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.combo {
+    color: #22d3ee;
+
+    font-size: 22px;
+    font-weight: bold;
+
+    text-shadow:
+        0 0 15px #06b6d4;
+}
+
+.controls {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* ================= COMBO ================= */
+
+#comboEffect {
+    position: fixed;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%) scale(.4);
+
+    z-index: 10;
+
+    font-size: 55px;
+    font-weight: bold;
+
+    color: #fff;
+
+    text-shadow:
+        0 0 10px #22d3ee,
+        0 0 30px #8b5cf6,
+        0 0 60px #ec4899;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.comboShow {
+    animation: comboAnimation .9s ease-out;
+}
+
+@keyframes comboAnimation {
+
+    0% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            scale(.4);
+    }
+
+    25% {
+        opacity: 1;
+        transform:
+            translate(-50%, -50%)
+            scale(1.25);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            scale(1.7);
+    }
+}
+
+/* ================= PARTICULE ================= */
+
+.particle {
+    position: fixed;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: 9;
+
+    animation:
+        particleFly .7s ease-out forwards;
+}
+
+@keyframes particleFly {
+
+    from {
+        opacity: 1;
+        transform:
+            translate(0,0)
+            scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform:
+            translate(var(--x), var(--y))
+            scale(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= INTRO ================= -->
+
+<div id="intro">
+
+    <div class="present">
+        PRÉSENTE
+    </div>
+
+    <div class="logo">
+        RENOI SOMBRE
+    </div>
+
+    <div class="introLine"></div>
+
+</div>
+
+
+<!-- ================= JEU ================= -->
+
+<div id="game">
+
+    <div class="watermark">
+        RENOI SOMBRE
+    </div>
+
+    <div class="boardFrame">
+
+        <canvas
+            id="board"
+            width="300"
+            height="600">
+        </canvas>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="title">
+            RENOI SOMBRE
+        </div>
+
+        <div class="creator">
+            CRÉATEUR DU JEU
+        </div>
+
+
+        <div class="box">
+
+            <div class="label">
+                SCORE
+            </div>
+
+            <div
+                class="value"
+                id="score">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="box">
+
+            <div class="label">
+                NIVEAU
+            </div>
+
+            <div
+                class="value"
+                id="level">
+                1
+            </div>
+
+        </div>
+
+
+        <div class="box">
+
+            <div class="label">
+                COMBO
+            </div>
+
+            <div
+                class="combo"
+                id="combo">
+                x0
+            </div>
+
+        </div>
+
+
+        <div class="controls">
+
+            ⬅️ Gauche<br>
+            ➡️ Droite<br>
+            ⬇️ Descendre<br>
+            ⬆️ Tourner
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div id="comboEffect"></div>
+
+
+<script>
+
+/* ================= TETRIS ================= */
+
+const canvas =
+    document.getElementById("board");
+
+const ctx =
+    canvas.getContext("2d");
+
+
+const COLS = 10;
+const ROWS = 20;
+const SIZE = 30;
+
+
+let board =
+    Array.from(
+        { length: ROWS },
+        () => Array(COLS).fill(0)
+    );
+
+
+const colors = [
+
+    null,
+
+    "#00e5ff",
+    "#ffe600",
+    "#b84cff",
+    "#00ff88",
+    "#ff3158",
+    "#4d7cff",
+    "#ff8a00"
+
+];
+
+
+const pieces = [
+
+    [[1,1,1,1]],
+
+    [
+        [2,2],
+        [2,2]
+    ],
+
+    [
+        [0,3,0],
+        [3,3,3]
+    ],
+
+    [
+        [4,4,0],
+        [0,4,4]
+    ],
+
+    [
+        [0,5,5],
+        [5,5,0]
+    ],
+
+    [
+        [6,0,0],
+        [6,6,6]
+    ],
+
+    [
+        [0,0,7],
+        [7,7,7]
+    ]
+
+];
+
+
+let player = {
+
+    x: 3,
+    y: 0,
+
+    shape:
+        pieces[
+            Math.floor(
+                Math.random() *
+                pieces.length
+            )
+        ]
+
+};
+
+
+let score = 0;
+let level = 1;
+let combo = 0;
+
+let dropDelay = 700;
+let lastDrop = 0;
+
+
+/* ================= DESSIN ================= */
+
+function drawCell(
+    x,
+    y,
+    color
+) {
+
+    const px =
+        x * SIZE;
+
+    const py =
+        y * SIZE;
+
+
+    ctx.fillStyle =
+        color;
+
+    ctx.shadowColor =
+        color;
+
+    ctx.shadowBlur = 13;
+
+
+    ctx.fillRect(
+        px + 2,
+        py + 2,
+        SIZE - 4,
+        SIZE - 4
+    );
+
+
+    ctx.shadowBlur = 0;
+
+
+    ctx.fillStyle =
+        "rgba(255,255,255,.28)";
+
+
+    ctx.fillRect(
+        px + 5,
+        py + 5,
+        SIZE - 10,
+        4
+    );
+
+}
+
+
+function draw() {
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+
+    /* grille */
+
+    ctx.strokeStyle =
+        "rgba(255,255,255,.035)";
+
+    for (
+        let x = 0;
+        x <= COLS;
+        x++
+    ) {
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            x * SIZE,
+            0
+        );
+
+        ctx.lineTo(
+            x * SIZE,
+            canvas.height
+        );
+
+        ctx.stroke();
+
+    }
+
+
+    for (
+        let y = 0;
+        y <= ROWS;
+        y++
+    ) {
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+            0,
+            y * SIZE
+        );
+
+        ctx.lineTo(
+            canvas.width,
+            y * SIZE
+        );
+
+        ctx.stroke();
+
+    }
+
+
+    /* blocs posés */
+
+    for (
+        let y = 0;
+        y < ROWS;
+        y++
+    ) {
+
+        for (
+            let x = 0;
+            x < COLS;
+            x++
+        ) {
+
+            if (
+                board[y][x]
+            ) {
+
+                drawCell(
+                    x,
+                    y,
+                    colors[
+                        board[y][x]
+                    ]
+                );
+
+            }
+
+        }
+
+    }
+
+
+    /* pièce actuelle */
+
+    player.shape.forEach(
+        (row, y) => {
+
+            row.forEach(
+                (value, x) => {
+
+                    if (value) {
+
+                        drawCell(
+                            player.x + x,
+                            player.y + y,
+                            colors[value]
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+/* ================= COLLISION ================= */
+
+function collision() {
+
+    for (
+        let y = 0;
+        y < player.shape.length;
+        y++
+    ) {
+
+        for (
+            let x = 0;
+            x < player.shape[y].length;
+            x++
+        ) {
+
+            if (
+                !player.shape[y][x]
+            ) continue;
+
+
+            const px =
+                player.x + x;
+
+            const py =
+                player.y + y;
+
+
+            if (
+                px < 0 ||
+                px >= COLS ||
+                py >= ROWS ||
+                (
+                    py >= 0 &&
+                    board[py][px]
+                )
+            ) {
+
+                return true;
+
+            }
+
+        }
+
+    }
+
+    return false;
+
+}
+
+
+/* ================= FUSION ================= */
+
+function merge() {
+
+    player.shape.forEach(
+        (row, y) => {
+
+            row.forEach(
+                (value, x) => {
+
+                    if (value) {
+
+                        board[
+                            player.y + y
+                        ][
+                            player.x + x
+                        ] = value;
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+}
+
+
+/* ================= NOUVELLE PIECE ================= */
+
+function newPiece() {
+
+    player.shape =
+        pieces[
+            Math.floor(
+                Math.random() *
+                pieces.length
+            )
+        ];
+
+
+    player.x = 3;
+    player.y = 0;
+
+
+    if (collision()) {
+
+        gameOver();
+
+    }
+
+}
+
+
+/* ================= DESCENTE ================= */
+
+function moveDown() {
+
+    player.y++;
+
+
+    if (collision()) {
+
+        player.y--;
+
+        merge();
+
+        clearLines();
+
+        newPiece();
+
+    }
+
+
+    draw();
+
+}
+
+
+/* ================= DEPLACEMENT ================= */
+
+function moveSide(
+    direction
+) {
+
+    player.x += direction;
+
+
+    if (collision()) {
+
+        player.x -= direction;
+
+    }
+
+
+    draw();
+
+}
+
+
+/* ================= ROTATION ================= */
+
+function rotate() {
+
+    const old =
+        player.shape;
+
+
+    player.shape =
+        old[0].map(
+            (_, index) =>
+                old
+                    .map(row => row[index])
+                    .reverse()
+        );
+
+
+    if (collision()) {
+
+        player.shape =
+            old;
+
+    }
+
+
+    draw();
+
+}
+
+
+/* ================= LIGNES ================= */
+
+function clearLines() {
+
+    let lines = 0;
+
+
+    for (
+        let y = ROWS - 1;
+        y >= 0;
+        y--
+    ) {
+
+        if (
+            board[y].every(
+                cell => cell !== 0
+            )
+        ) {
+
+            board.splice(
+                y,
+                1
+            );
+
+
+            board.unshift(
+                Array(COLS).fill(0)
+            );
+
+
+            lines++;
+
+            y++;
+
+        }
+
+    }
+
+
+    if (lines > 0) {
+
+        combo++;
+
+
+        score +=
+            lines *
+            100 *
+            combo;
+
+
+        level =
+            Math.floor(
+                score / 1000
+            ) + 1;
+
+
+        dropDelay =
+            Math.max(
+                120,
+                700 -
+                (level - 1) * 60
+            );
+
+
+        document.getElementById(
+            "score"
+        ).textContent =
+            score;
+
+
+        document.getElementById(
+            "level"
+        ).textContent =
+            level;
+
+
+        document.getElementById(
+            "combo"
+        ).textContent =
+            "x" + combo;
+
+
+        showCombo(
+            lines,
+            combo
+        );
+
+    }
+
+}
+
+
+/* ================= COMBO ================= */
+
+function showCombo(
+    lines,
+    comboNumber
+) {
+
+    const effect =
+        document.getElementById(
+            "comboEffect"
+        );
+
+
+    let text =
+        lines === 4
+            ? "🔥 TETRIS !"
+            : "COMBO x" + comboNumber;
+
+
+    effect.textContent =
+        text;
+
+
+    effect.classList.remove(
+        "comboShow"
+    );
+
+
+    void effect.offsetWidth;
+
+
+    effect.classList.add(
+        "comboShow"
+    );
+
+
+    createParticles();
+
+}
+
+
+/* ================= PARTICULES ================= */
+
+function createParticles() {
+
+    for (
+        let i = 0;
+        i < 30;
+        i++
+    ) {
+
+        const p =
+            document.createElement(
+                "div"
+            );
+
+
+        p.className =
+            "particle";
+
+
+        const colorsParticles =
+            [
+                "#a855f7",
+                "#22d3ee",
+                "#ec4899",
+                "#ffffff"
+            ];
+
+
+        p.style.background =
+            colorsParticles[
+                Math.floor(
+                    Math.random() *
+                    colorsParticles.length
+                )
+            ];
+
+
+        p.style.left =
+            "50%";
+
+        p.style.top =
+            "50%";
+
+
+        p.style.setProperty(
+            "--x",
+            (Math.random() * 500 - 250)
+            + "px"
+        );
+
+
+        p.style.setProperty(
+            "--y",
+            (Math.random() * 500 - 250)
+            + "px"
+        );
+
+
+        document.body.appendChild(p);
+
+
+        setTimeout(
+            () => p.remove(),
+            700
+        );
+
+    }
+
+}
+
+
+/* ================= GAME OVER ================= */
+
+function gameOver() {
+
+    alert(
+        "RENOI SOMBRE\n\n" +
+        "GAME OVER\n\n" +
+        "SCORE : " +
+        score
+    );
+
+
+    board =
+        Array.from(
+            { length: ROWS },
+            () => Array(COLS).fill(0)
+        );
+
+
+    score = 0;
+    level = 1;
+    combo = 0;
+    dropDelay = 700;
+
+
+    document.getElementById(
+        "score"
+    ).textContent = "0";
+
+
+    document.getElementById(
+        "level"
+    ).textContent = "1";
+
+
+    document.getElementById(
+        "combo"
+    ).textContent = "x0";
+
+
+    newPiece();
+
+}
+
+
+/* ================= TOUCHES ================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (
+            event.key === "ArrowLeft"
+        ) {
+
+            moveSide(-1);
+
+        }
+
+
+        if (
+            event.key === "ArrowRight"
+        ) {
+
+            moveSide(1);
+
+        }
+
+
+        if (
+            event.key === "ArrowDown"
+        ) {
+
+            moveDown();
+
+        }
+
+
+        if (
+            event.key === "ArrowUp"
+        ) {
+
+            rotate();
+
+        }
+
+    }
+);
+
+
+/* ================= BOUCLE DU JEU ================= */
+
+function gameLoop(time) {
+
+    if (
+        time - lastDrop >
+        dropDelay
+    ) {
+
+        moveDown();
+
+        lastDrop =
+            time;
+
+    }
+
+
+    requestAnimationFrame(
+        gameLoop
+    );
+
+}
+
+
+newPiece();
+
+draw();
+
+requestAnimationFrame(
+    gameLoop
+);
+
+</script>
+
+</body>
+</html>
